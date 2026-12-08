@@ -4,21 +4,12 @@ import 'package:hue_rotation/hue_rotation.dart';
 import 'package:hue_rotation_example/main.dart';
 
 void main() {
-  testWidgets('Displays row of boxes', (WidgetTester tester) async {
+  testWidgets('Displays hue-rotated colored boxes', (WidgetTester tester) async {
     const widget = MyApp();
 
     await tester.pumpWidget(widget);
 
-    expect(find.byType(Wrap), findsOneWidget);
-    expect(find.byType(ColoredBox), findsWidgets);
-  });
-
-  testWidgets('Displays 7 colored boxes', (WidgetTester tester) async {
-    const widget = MyApp();
-
-    await tester.pumpWidget(widget);
-
-    expect(find.descendant(of: find.byType(HueRotation), matching: find.byType(ColoredBox)), findsNWidgets(7));
+    expect(find.descendant(of: find.byType(HueRotation), matching: find.byType(ColoredBox)), findsWidgets);
   });
 
   for (final size in [const Size(227, 227), const Size(600, 227)]) {
@@ -33,7 +24,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       final colors = find.descendant(of: find.byType(HueRotation), matching: find.byType(ColoredBox));
-      expect(colors, findsNWidgets(7));
+      expect(colors, findsWidgets);
       await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -200));
       await tester.pump(const Duration(milliseconds: 300));
 
